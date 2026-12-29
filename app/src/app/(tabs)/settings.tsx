@@ -147,6 +147,9 @@ export default function Settings() {
       <H1>Settings</H1>
       <ErrorNote message={error} />
 
+      <Button label="Take the onboarding tour" icon="map" kind="secondary" onPress={() => router.push('/onboarding?tour=1')} style={{ marginTop: 16 }} />
+      <Small style={{ marginTop: 6 }}>See every setup screen. Nothing you enter in the tour is saved.</Small>
+
       <SectionTitle>You</SectionTitle>
       <View style={{ gap: 12 }}>
         <Field label="What should Zolo call you?" value={p.name ?? ''} onChangeText={(name) => set({ name })} />

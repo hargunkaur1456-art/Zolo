@@ -58,7 +58,9 @@ export default function Onboarding() {
   const { session, profile, updateProfile } = useAuth();
   const saved: Routine = profile?.routine ?? {};
   // Dev only: /onboarding?step=job opens that screen directly (for screenshots). Building is shown without running.
-  const { step: stepParam } = useLocalSearchParams<{ step?: string }>();
+  const { step: stepParam, tour: tourParam } = useLocalSearchParams<{ step?: string; tour?: string }>();
+  // Tour mode (/onboarding?tour=1, from Settings): walk through every screen, but save nothing.
+  const tour = tourParam === '1';
   const preview = __DEV__ && (STEPS as readonly string[]).includes(stepParam ?? '') ? (stepParam as Step) : null;
   const [step, setStep] = useState<Step>(preview ?? 'welcome');
   const [shownPreview, setShownPreview] = useState(preview);
@@ -159,6 +161,7 @@ export default function Onboarding() {
   });
 
   const save = async (patch: Parameters<typeof updateProfile>[0]) => {
+    if (tour) return next(); // the tour never changes the account
     setBusy(true);
     try {
       await updateProfile(patch);
@@ -198,6 +201,18 @@ export default function Onboarding() {
   useEffect(() => {
     if (step !== 'building' || !session || preview) return;
     let live = true;
+    if (tour) {
+      // Show the "getting to know your week" moment, then finish without syncing or saving.
+      const t = setTimeout(() => {
+        if (!live) return;
+        setFound(null);
+        setStep('ready');
+      }, 2200);
+      return () => {
+        live = false;
+        clearTimeout(t);
+      };
+    }
     (async () => {
       try {
         const calendarMap = Object.fromEntries(Object.entries(map).filter(([, k]) => k !== 'skip')) as Record<string, Kind>;
@@ -224,6 +239,15 @@ export default function Onboarding() {
 
   return (
     <Screen pastel>
+      {tour && (
+        <Row style={{ backgroundColor: C.amber[0], borderRadius: 14, padding: 12, marginBottom: 14, gap: 10 }}>
+          <Ionicons name="eye" size={18} color={C.amber[1]} />
+          <Small style={{ flex: 1, color: C.ink }}>Tour mode: nothing you enter here is saved.</Small>
+          <Pressable accessibilityRole="button" onPress={() => router.replace('/(tabs)/settings')} hitSlop={8}>
+            <Small style={{ color: C.teal, fontFamily: F.bold }}>Exit</Small>
+          </Pressable>
+        </Row>
+      )}
       {step !== 'welcome' && step !== 'ready' && step !== 'building' && (
         <Row style={{ marginBottom: 18 }}>
           <Pressable accessibilityRole="button" accessibilityLabel="Back" onPress={back} hitSlop={12}>
@@ -355,6 +379,7 @@ export default function Onboarding() {
               loading={busy}
               onPress={async () => {
                 if (!session) return;
+                if (tour) return setUploaded('sample-timetable.pdf'); // the tour doesn't upload anything
                 setBusy(true);
                 setError(null);
                 try {
@@ -467,7 +492,7 @@ export default function Onboarding() {
               />
             ))}
           </View>
-          {jobApps.length > 0 && <ShiftLinks apps={jobApps} />}
+          {jobApps.length > 0 && (tour ? <Small>In the tour, connecting a shift app is turned off.</Small> : <ShiftLinks apps={jobApps} />)}
           <ErrorNote message={error} />
           <Button
             label="Continue"
@@ -490,7 +515,7 @@ export default function Onboarding() {
         >
           {source === 'google' && (
             <>
-              <ShiftLinks apps={['Google Calendar']} category="personal" />
+              {tour ? <Small>In the tour, connecting a calendar is turned off.</Small> : <ShiftLinks apps={['Google Calendar']} category="personal" />}
               <Card tint={C.blue[0]} style={{ gap: 6 }}>
                 <H3>Or add Google to your iPhone</H3>
                 <Body>
@@ -717,9 +742,11 @@ export default function Onboarding() {
           <Mascot pose="ready" size={210} bubble="none" bounceKey="done" />
           <H1 style={{ textAlign: 'center' }}>You're all set, {first}!</H1>
           <Body style={{ color: C.muted, textAlign: 'center' }}>
-            I read {found ?? 0} events. Next, add your course outlines in Deadlines so I can track every due date.
+            {tour
+              ? "That's the whole setup. In a real account, this is where Zolo reads your week and checks it for clashes."
+              : `I read ${found ?? 0} events. Next, add your course outlines in Deadlines so I can track every due date.`}
           </Body>
-          <Button label="Let's go" style={{ alignSelf: 'stretch', marginTop: 12 }} onPress={() => router.replace('/(tabs)')} />
+          <Button label={tour ? 'Back to Zolo' : "Let's go"} style={{ alignSelf: 'stretch', marginTop: 12 }} onPress={() => router.replace('/(tabs)')} />
         </View>
       )}
       </Animated.View>
