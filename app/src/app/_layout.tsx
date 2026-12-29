@@ -10,10 +10,11 @@ import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
-import { Platform, View } from 'react-native';
+import { Platform, Text, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { CelebrateProvider } from '@/components/motion';
 import { AuthProvider, useAuth } from '@/lib/auth';
+import { configError } from '@/lib/supabase';
 import '@/lib/push';
 
 SplashScreen.preventAutoHideAsync();
@@ -59,6 +60,14 @@ function Root() {
 }
 
 export default function Layout() {
+  if (configError) {
+    return (
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32, backgroundColor: '#FFFFFF' }}>
+        <Text style={{ fontSize: 22, fontWeight: '700', color: '#15142B', marginBottom: 12 }}>Zolo can&apos;t start</Text>
+        <Text style={{ fontSize: 16, lineHeight: 24, color: '#4A5060', textAlign: 'center', maxWidth: 420 }}>{configError}</Text>
+      </View>
+    );
+  }
   return (
     <GestureHandlerRootView style={{ flex: 1, backgroundColor: Platform.OS === 'web' ? '#E9F6F1' : undefined }}>
       {/* On the web, keep the app at phone width and centred instead of stretching across a laptop screen. */}

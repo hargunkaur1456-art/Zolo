@@ -5,14 +5,14 @@ import { AppState, Platform } from 'react-native';
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL;
 const key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY;
 
-if (!url || !key) {
-  throw new Error('Missing EXPO_PUBLIC_SUPABASE_URL or EXPO_PUBLIC_SUPABASE_ANON_KEY. Copy app/.env.example to app/.env and fill it in.');
-}
+/** Set when the build had no Supabase settings; the app shows this instead of a blank screen. */
+export const configError: string | null =
+  !url || !key ? 'This build is missing its Supabase settings (EXPO_PUBLIC_SUPABASE_URL and EXPO_PUBLIC_SUPABASE_ANON_KEY). Add them as environment variables and build again.' : null;
 
 /** The project URL, e.g. for linking to a public function like the demo calendar. */
-export const supabaseUrl: string = url;
+export const supabaseUrl: string = url ?? 'https://missing-config.supabase.co';
 
-export const supabase = createClient(url, key, {
+export const supabase = createClient(supabaseUrl, key ?? 'missing-key', {
   auth: {
     storage: Platform.OS === 'web' ? undefined : AsyncStorage,
     autoRefreshToken: true,
