@@ -41,6 +41,19 @@ export default function SignIn() {
     router.replace('/');
   };
 
+  // A fresh guest account (Supabase anonymous sign-in): no email needed, and it goes through onboarding
+  // like any new student. Needs "Allow anonymous sign-ins" switched on in the Supabase dashboard.
+  const tryAsGuest = async () => {
+    setError(null);
+    setBusy(true);
+    const { error } = await supabase.auth.signInAnonymously();
+    setBusy(false);
+    if (error) {
+      return setError(/anonymous/i.test(error.message) ? "Guest sign-in isn't switched on yet. Use your email instead." : `Couldn't start a guest account: ${error.message}`);
+    }
+    router.replace('/');
+  };
+
   const verify = async () => {
     setError(null);
     setBusy(true);
@@ -71,6 +84,7 @@ export default function SignIn() {
             <>
               <Field label="School or personal email" value={email} onChangeText={setEmail} autoCapitalize="none" autoComplete="email" keyboardType="email-address" placeholder="you@umoncton.ca" />
               <Button label="Send code" onPress={sendCode} loading={busy} />
+              <Button label="Try Zolo as a new student" kind="secondary" icon="sparkles" onPress={tryAsGuest} loading={busy} />
               {showDemo && <Button label="Use demo account" kind="secondary" icon="flask" onPress={signInDemo} loading={busy} />}
             </>
           ) : (
