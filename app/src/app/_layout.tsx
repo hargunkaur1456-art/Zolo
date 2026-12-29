@@ -10,6 +10,7 @@ import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { Platform, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { CelebrateProvider } from '@/components/motion';
 import { AuthProvider, useAuth } from '@/lib/auth';
@@ -59,12 +60,15 @@ function Root() {
 
 export default function Layout() {
   return (
-    <GestureHandlerRootView style={{ flex: 1 }}>
-      <AuthProvider>
-        <CelebrateProvider>
-          <Root />
-        </CelebrateProvider>
-      </AuthProvider>
+    <GestureHandlerRootView style={{ flex: 1, backgroundColor: Platform.OS === 'web' ? '#E9F6F1' : undefined }}>
+      {/* On the web, keep the app at phone width and centred instead of stretching across a laptop screen. */}
+      <View style={Platform.OS === 'web' ? { flex: 1, width: '100%', maxWidth: 460, alignSelf: 'center', backgroundColor: '#FFFFFF', overflow: 'hidden' } : { flex: 1 }}>
+        <AuthProvider>
+          <CelebrateProvider>
+            <Root />
+          </CelebrateProvider>
+        </AuthProvider>
+      </View>
     </GestureHandlerRootView>
   );
 }

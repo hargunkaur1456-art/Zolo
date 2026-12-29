@@ -35,7 +35,10 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "favicon": "./assets/images/favicon.png"
+      "favicon": "./assets/images/favicon.png",
+      "output": "single",
+      "name": "Zolo AI",
+      "themeColor": "#0B7F77"
     },
     "plugins": [
       "expo-router",
