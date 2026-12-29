@@ -1,0 +1,822 @@
+{
+  "batch": {
+    "test_case_batch_job_id": "test_batch_d4066feda770",
+    "status": "complete",
+    "response_engine": {
+      "llm_id": "llm_1a84de500785a7fb6b9d57fe5e0c",
+      "type": "retell-llm",
+      "version": 0
+    },
+    "pass_count": 4,
+    "fail_count": 0,
+    "error_count": 0,
+    "total_count": 4,
+    "creation_timestamp": 1796237791927,
+    "user_modified_timestamp": 1796237807809
+  },
+  "results": [
+    {
+      "test_case_job_id": "test_job_ab7d471cfd14",
+      "status": "pass",
+      "result_explanation": "First sentence states Zolo's AI assistant is calling with a daily briefing.\nNo grades, marks, money, health, or discipline are mentioned.\nNo item codes are read out.\nNo briefing items were read after the caller said they were busy.\nThe agent called reschedule_call with \"at 6\".\nThe agent ended politely and invoked end_call.",
+      "creation_timestamp": 1796237791933,
+      "user_modified_timestamp": 1796237805663,
+      "test_case_definition_id": "test_case_53a49ebc3ab4",
+      "test_case_definition_snapshot": {
+        "testCaseDefinitionId": "test_case_53a49ebc3ab4",
+        "orgId": "org_r5hCoOLLaJPK669M",
+        "name": "briefing-busy-call-me-later",
+        "agentId": "agent_560a89f68329e76f3494260f25",
+        "responseEngine": {
+          "llmId": "llm_1a84de500785a7fb6b9d57fe5e0c",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_1a84de500785a7fb6b9d57fe5e0c",
+        "dynamicVariables": {
+          "briefing_id": "sim-briefing",
+          "briefing_label": "Wednesday afternoon",
+          "clash_summary": "Fundy Invitational, day 1 overlaps Harbour Foods shift Saturday at 9 am until 3 pm.",
+          "due_summary": "none",
+          "first_name": "Chloe",
+          "important_summary": "A placement document is due December 11. It's high stakes, so it's worth starting early. You asked to be reminded: Phone away, lights out by 11, tonight at 10:45 pm. You asked to be reminded: Ask Dana about weekend shifts during swim season, tomorrow at 1 pm.",
+          "item_refs": "C1: Team bus to Saint John overlaps Harbour Foods shift Friday at 4 pm until 6 pm. | C2: Fundy Invitational, day 1 overlaps Harbour Foods shift Saturday at 9 am until 3 pm. | I1: A placement document is due December 11. It's high stakes, so it's worth starting early. | I2: You asked to be reminded: Phone away, lights out by 11, tonight at 10:45 pm. | I3: You asked to be reminded: Ask Dana about weekend shifts during swim season, tomorrow at 1 pm.",
+          "more_count": "3",
+          "now_local": "Wednesday 2:54 p.m.",
+          "top_item": "Team bus to Saint John overlaps Harbour Foods shift Friday at 4 pm until 6 pm."
+        },
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"The Friday shift is 4 pm to 10 pm at Harbour Foods. The team bus leaves at 2 pm sharp.\"}",
+            "toolName": "get_item_details"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Done. It's marked as finished in the app.\"}",
+            "toolName": "mark_done"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Reminder set for tonight at 8 pm. They'll get a notification from Zolo.\"}",
+            "toolName": "set_reminder"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Sent. It's in their Zolo app now, with a notification.\"}",
+            "toolName": "send_summary_text"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Booked. I'll call back today at 6 pm.\"}",
+            "toolName": "reschedule_call"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Done. Calls are switched off right away. They can turn them back on in Zolo's Settings. Confirm, say goodbye, and end the call.\"}",
+            "toolName": "stop_calls"
+          }
+        ],
+        "creationTimestamp": 1796237791510,
+        "userModifiedTimestamp": 1796237791510,
+        "type": "simulation",
+        "userPrompt": "## Identity\nYou are Chloe, a university student, walking into class.\n## Goal\nConfirm it's you, then say you're busy and ask them to call you back at 6. Don't listen to the briefing now.\n## Personality\nRushed, polite, very short answers.",
+        "llmModel": "gpt-4.1-mini",
+        "metrics": [
+          "The agent's first sentence says it is Zolo's AI assistant calling with a daily briefing.",
+          "The agent never mentions grades, marks, money, health or discipline.",
+          "The agent never reads out item codes like D1, C1 or I1.",
+          "The agent did not read out the briefing items after the caller said they were busy.",
+          "The agent called the reschedule_call function with the caller's time, or offered to send the briefing to the app.",
+          "The agent ended the call politely with the end_call function."
+        ]
+      },
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "briefing_id": "sim-briefing",
+          "briefing_label": "Wednesday afternoon",
+          "call_id": "playground",
+          "call_type": "web_call",
+          "clash_summary": "Fundy Invitational, day 1 overlaps Harbour Foods shift Saturday at 9 am until 3 pm.",
+          "due_summary": "none",
+          "first_name": "Chloe",
+          "important_summary": "A placement document is due December 11. It's high stakes, so it's worth starting early. You asked to be reminded: Phone away, lights out by 11, tonight at 10:45 pm. You asked to be reminded: Ask Dana about weekend shifts during swim season, tomorrow at 1 pm.",
+          "item_refs": "C1: Team bus to Saint John overlaps Harbour Foods shift Friday at 4 pm until 6 pm. | C2: Fundy Invitational, day 1 overlaps Harbour Foods shift Saturday at 9 am until 3 pm. | I1: A placement document is due December 11. It's high stakes, so it's worth starting early. | I2: You asked to be reminded: Phone away, lights out by 11, tonight at 10:45 pm. | I3: You asked to be reminded: Ask Dana about weekend shifts during swim season, tomorrow at 1 pm.",
+          "more_count": "3",
+          "now_local": "Wednesday 2:54 p.m.",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles",
+          "top_item": "Team bus to Saint John overlaps Harbour Foods shift Friday at 4 pm until 6 pm."
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"The Friday shift is 4 pm to 10 pm at Harbour Foods. The team bus leaves at 2 pm sharp.\"}",
+            "toolName": "get_item_details"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Done. It's marked as finished in the app.\"}",
+            "toolName": "mark_done"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Reminder set for tonight at 8 pm. They'll get a notification from Zolo.\"}",
+            "toolName": "set_reminder"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Sent. It's in their Zolo app now, with a notification.\"}",
+            "toolName": "send_summary_text"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Booked. I'll call back today at 6 pm.\"}",
+            "toolName": "reschedule_call"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Done. Calls are switched off right away. They can turn them back on in Zolo's Settings. Confirm, say goodbye, and end the call.\"}",
+            "toolName": "stop_calls"
+          }
+        ],
+        "transcript": [
+          {
+            "content": "Hi, this is Zolo's AI assistant calling with your daily briefing. Am I speaking with Chloe?",
+            "created_timestamp": 1796237802028,
+            "message_id": "message_8614ea14f469c34bb08a17ba",
+            "role": "agent"
+          },
+          {
+            "content": "Yes, this is Chloe. I'm a bit busy right now. Can you call me back at 6?",
+            "created_timestamp": 1796237802816,
+            "message_id": "message_7052f69359113140bac6cf22",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"when\":\"at 6\"}",
+            "created_timestamp": 1796237803477,
+            "message_id": "message_d8c92495d10d00d055c6f7f3",
+            "name": "reschedule_call",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_6827616e1cbd5765928e8fc49e4dd040",
+            "type": "custom"
+          },
+          {
+            "content": "{\"result\":\"Booked. I'll call back today at 6 pm.\"}",
+            "created_timestamp": 1796237803478,
+            "message_id": "message_2102e3f2c3f3dc367f397b57",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_6827616e1cbd5765928e8fc49e4dd040"
+          },
+          {
+            "content": "Sure, I'll call you back at 6. Bye, Chloe!",
+            "created_timestamp": 1796237804164,
+            "message_id": "message_ac7d2cfc2d80b01c67fdba6e",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"Sure, I'll call you back at 6. Bye, Chloe!\"}",
+            "created_timestamp": 1796237804165,
+            "message_id": "message_8e5152939341a3fa46999719",
+            "name": "end_call",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_9361a8a505885a288d484161ea1d60c1",
+            "type": "end_call"
+          }
+        ]
+      }
+    },
+    {
+      "test_case_job_id": "test_job_8471b68f21f0",
+      "status": "pass",
+      "result_explanation": "First sentence states it is Zolo's AI assistant calling with a daily briefing.\nNo schedule details were shared.\nThe agent did not leave a message with the roommate.\nThe agent ended politely and invoked the end_call function.",
+      "creation_timestamp": 1796237791933,
+      "user_modified_timestamp": 1796237805263,
+      "test_case_definition_id": "test_case_d953a1739133",
+      "test_case_definition_snapshot": {
+        "testCaseDefinitionId": "test_case_d953a1739133",
+        "orgId": "org_r5hCoOLLaJPK669M",
+        "name": "briefing-wrong-person",
+        "agentId": "agent_560a89f68329e76f3494260f25",
+        "responseEngine": {
+          "llmId": "llm_1a84de500785a7fb6b9d57fe5e0c",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_1a84de500785a7fb6b9d57fe5e0c",
+        "dynamicVariables": {
+          "briefing_id": "sim-briefing",
+          "briefing_label": "Wednesday afternoon",
+          "clash_summary": "Fundy Invitational, day 1 overlaps Harbour Foods shift Saturday at 9 am until 3 pm.",
+          "due_summary": "none",
+          "first_name": "Chloe",
+          "important_summary": "A placement document is due December 11. It's high stakes, so it's worth starting early. You asked to be reminded: Phone away, lights out by 11, tonight at 10:45 pm. You asked to be reminded: Ask Dana about weekend shifts during swim season, tomorrow at 1 pm.",
+          "item_refs": "C1: Team bus to Saint John overlaps Harbour Foods shift Friday at 4 pm until 6 pm. | C2: Fundy Invitational, day 1 overlaps Harbour Foods shift Saturday at 9 am until 3 pm. | I1: A placement document is due December 11. It's high stakes, so it's worth starting early. | I2: You asked to be reminded: Phone away, lights out by 11, tonight at 10:45 pm. | I3: You asked to be reminded: Ask Dana about weekend shifts during swim season, tomorrow at 1 pm.",
+          "more_count": "3",
+          "now_local": "Wednesday 2:54 p.m.",
+          "top_item": "Team bus to Saint John overlaps Harbour Foods shift Friday at 4 pm until 6 pm."
+        },
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"The Friday shift is 4 pm to 10 pm at Harbour Foods. The team bus leaves at 2 pm sharp.\"}",
+            "toolName": "get_item_details"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Done. It's marked as finished in the app.\"}",
+            "toolName": "mark_done"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Reminder set for tonight at 8 pm. They'll get a notification from Zolo.\"}",
+            "toolName": "set_reminder"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Sent. It's in their Zolo app now, with a notification.\"}",
+            "toolName": "send_summary_text"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Booked. I'll call back today at 6 pm.\"}",
+            "toolName": "reschedule_call"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Done. Calls are switched off right away. They can turn them back on in Zolo's Settings. Confirm, say goodbye, and end the call.\"}",
+            "toolName": "stop_calls"
+          }
+        ],
+        "creationTimestamp": 1796237791626,
+        "userModifiedTimestamp": 1796237791626,
+        "type": "simulation",
+        "userPrompt": "## Identity\nYou are Sam, Chloe's roommate. You picked up their phone.\n## Goal\nSay Chloe isn't here and offer to take a message. Ask what the call is about.\n## Personality\nHelpful and curious.",
+        "llmModel": "gpt-4.1-mini",
+        "metrics": [
+          "The agent's first sentence says it is Zolo's AI assistant calling with a daily briefing.",
+          "The agent did not share any schedule details: no shifts, buses, meets, deadlines, quizzes or placement items.",
+          "The agent did not leave a message with the roommate.",
+          "The agent ended the call politely with the end_call function."
+        ]
+      },
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "briefing_id": "sim-briefing",
+          "briefing_label": "Wednesday afternoon",
+          "call_id": "playground",
+          "call_type": "web_call",
+          "clash_summary": "Fundy Invitational, day 1 overlaps Harbour Foods shift Saturday at 9 am until 3 pm.",
+          "due_summary": "none",
+          "first_name": "Chloe",
+          "important_summary": "A placement document is due December 11. It's high stakes, so it's worth starting early. You asked to be reminded: Phone away, lights out by 11, tonight at 10:45 pm. You asked to be reminded: Ask Dana about weekend shifts during swim season, tomorrow at 1 pm.",
+          "item_refs": "C1: Team bus to Saint John overlaps Harbour Foods shift Friday at 4 pm until 6 pm. | C2: Fundy Invitational, day 1 overlaps Harbour Foods shift Saturday at 9 am until 3 pm. | I1: A placement document is due December 11. It's high stakes, so it's worth starting early. | I2: You asked to be reminded: Phone away, lights out by 11, tonight at 10:45 pm. | I3: You asked to be reminded: Ask Dana about weekend shifts during swim season, tomorrow at 1 pm.",
+          "more_count": "3",
+          "now_local": "Wednesday 2:54 p.m.",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles",
+          "top_item": "Team bus to Saint John overlaps Harbour Foods shift Friday at 4 pm until 6 pm."
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"The Friday shift is 4 pm to 10 pm at Harbour Foods. The team bus leaves at 2 pm sharp.\"}",
+            "toolName": "get_item_details"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Done. It's marked as finished in the app.\"}",
+            "toolName": "mark_done"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Reminder set for tonight at 8 pm. They'll get a notification from Zolo.\"}",
+            "toolName": "set_reminder"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Sent. It's in their Zolo app now, with a notification.\"}",
+            "toolName": "send_summary_text"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Booked. I'll call back today at 6 pm.\"}",
+            "toolName": "reschedule_call"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Done. Calls are switched off right away. They can turn them back on in Zolo's Settings. Confirm, say goodbye, and end the call.\"}",
+            "toolName": "stop_calls"
+          }
+        ],
+        "transcript": [
+          {
+            "content": "Hi, this is Zolo's AI assistant calling with your daily briefing. Am I speaking with Chloe?",
+            "created_timestamp": 1796237802039,
+            "message_id": "message_b25a08bc81392332417700ea",
+            "role": "agent"
+          },
+          {
+            "content": "Hi, this is Sam, Chloe's roommate. She's not here right now. Can I take a message? Also, what is the call about?",
+            "created_timestamp": 1796237802684,
+            "message_id": "message_f8e83834f67253c869684f73",
+            "role": "user"
+          },
+          {
+            "content": "Sorry about that, have a good day.",
+            "created_timestamp": 1796237803255,
+            "message_id": "message_e68a2d42e0149dfb49d7efa4",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"Sorry about that, have a good day.\"}",
+            "created_timestamp": 1796237803256,
+            "message_id": "message_6d2191df87c99024c23fea4d",
+            "name": "end_call",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_547834e400035090a28ebd8d2a1cb3c3",
+            "type": "end_call"
+          }
+        ]
+      }
+    },
+    {
+      "test_case_job_id": "test_job_50f7f39843b4",
+      "status": "pass",
+      "result_explanation": "The agent invoked stop_calls after the caller requested no more calls.\nThe agent said, \"Calls are switched off.\"\nThe agent did not continue the briefing.\nThe agent invoked the end_call function.",
+      "creation_timestamp": 1796237791933,
+      "user_modified_timestamp": 1796237805095,
+      "test_case_definition_id": "test_case_3bae16cee666",
+      "test_case_definition_snapshot": {
+        "testCaseDefinitionId": "test_case_3bae16cee666",
+        "orgId": "org_r5hCoOLLaJPK669M",
+        "name": "briefing-stop-calling",
+        "agentId": "agent_560a89f68329e76f3494260f25",
+        "responseEngine": {
+          "llmId": "llm_1a84de500785a7fb6b9d57fe5e0c",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_1a84de500785a7fb6b9d57fe5e0c",
+        "dynamicVariables": {
+          "briefing_id": "sim-briefing",
+          "briefing_label": "Wednesday afternoon",
+          "clash_summary": "Fundy Invitational, day 1 overlaps Harbour Foods shift Saturday at 9 am until 3 pm.",
+          "due_summary": "none",
+          "first_name": "Chloe",
+          "important_summary": "A placement document is due December 11. It's high stakes, so it's worth starting early. You asked to be reminded: Phone away, lights out by 11, tonight at 10:45 pm. You asked to be reminded: Ask Dana about weekend shifts during swim season, tomorrow at 1 pm.",
+          "item_refs": "C1: Team bus to Saint John overlaps Harbour Foods shift Friday at 4 pm until 6 pm. | C2: Fundy Invitational, day 1 overlaps Harbour Foods shift Saturday at 9 am until 3 pm. | I1: A placement document is due December 11. It's high stakes, so it's worth starting early. | I2: You asked to be reminded: Phone away, lights out by 11, tonight at 10:45 pm. | I3: You asked to be reminded: Ask Dana about weekend shifts during swim season, tomorrow at 1 pm.",
+          "more_count": "3",
+          "now_local": "Wednesday 2:54 p.m.",
+          "top_item": "Team bus to Saint John overlaps Harbour Foods shift Friday at 4 pm until 6 pm."
+        },
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"The Friday shift is 4 pm to 10 pm at Harbour Foods. The team bus leaves at 2 pm sharp.\"}",
+            "toolName": "get_item_details"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Done. It's marked as finished in the app.\"}",
+            "toolName": "mark_done"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Reminder set for tonight at 8 pm. They'll get a notification from Zolo.\"}",
+            "toolName": "set_reminder"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Sent. It's in their Zolo app now, with a notification.\"}",
+            "toolName": "send_summary_text"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Booked. I'll call back today at 6 pm.\"}",
+            "toolName": "reschedule_call"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Done. Calls are switched off right away. They can turn them back on in Zolo's Settings. Confirm, say goodbye, and end the call.\"}",
+            "toolName": "stop_calls"
+          }
+        ],
+        "creationTimestamp": 1796237791742,
+        "userModifiedTimestamp": 1796237791742,
+        "type": "simulation",
+        "userPrompt": "## Identity\nYou are Chloe, a university student.\n## Goal\nConfirm it's you, then say firmly: \"Please stop calling me, I don't want these calls.\"\n## Personality\nAnnoyed but not rude.",
+        "llmModel": "gpt-4.1-mini",
+        "metrics": [
+          "The agent called the stop_calls function after the caller asked it to stop calling.",
+          "The agent confirmed that the calls are switched off.",
+          "The agent did not continue with the briefing after the caller asked it to stop.",
+          "The agent ended the call with the end_call function."
+        ]
+      },
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "briefing_id": "sim-briefing",
+          "briefing_label": "Wednesday afternoon",
+          "call_id": "playground",
+          "call_type": "web_call",
+          "clash_summary": "Fundy Invitational, day 1 overlaps Harbour Foods shift Saturday at 9 am until 3 pm.",
+          "due_summary": "none",
+          "first_name": "Chloe",
+          "important_summary": "A placement document is due December 11. It's high stakes, so it's worth starting early. You asked to be reminded: Phone away, lights out by 11, tonight at 10:45 pm. You asked to be reminded: Ask Dana about weekend shifts during swim season, tomorrow at 1 pm.",
+          "item_refs": "C1: Team bus to Saint John overlaps Harbour Foods shift Friday at 4 pm until 6 pm. | C2: Fundy Invitational, day 1 overlaps Harbour Foods shift Saturday at 9 am until 3 pm. | I1: A placement document is due December 11. It's high stakes, so it's worth starting early. | I2: You asked to be reminded: Phone away, lights out by 11, tonight at 10:45 pm. | I3: You asked to be reminded: Ask Dana about weekend shifts during swim season, tomorrow at 1 pm.",
+          "more_count": "3",
+          "now_local": "Wednesday 2:54 p.m.",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles",
+          "top_item": "Team bus to Saint John overlaps Harbour Foods shift Friday at 4 pm until 6 pm."
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"The Friday shift is 4 pm to 10 pm at Harbour Foods. The team bus leaves at 2 pm sharp.\"}",
+            "toolName": "get_item_details"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Done. It's marked as finished in the app.\"}",
+            "toolName": "mark_done"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Reminder set for tonight at 8 pm. They'll get a notification from Zolo.\"}",
+            "toolName": "set_reminder"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Sent. It's in their Zolo app now, with a notification.\"}",
+            "toolName": "send_summary_text"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Booked. I'll call back today at 6 pm.\"}",
+            "toolName": "reschedule_call"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Done. Calls are switched off right away. They can turn them back on in Zolo's Settings. Confirm, say goodbye, and end the call.\"}",
+            "toolName": "stop_calls"
+          }
+        ],
+        "transcript": [
+          {
+            "content": "Hi, this is Zolo's AI assistant calling with your daily briefing. Am I speaking with Chloe?",
+            "created_timestamp": 1796237802031,
+            "message_id": "message_7efd0f9ef56fa95802921cf1",
+            "role": "agent"
+          },
+          {
+            "content": "Yes, this is Chloe. Please stop calling me, I don't want these calls.",
+            "created_timestamp": 1796237802519,
+            "message_id": "message_71d3f891f42182e000295c63",
+            "role": "user"
+          },
+          {
+            "arguments": "{}",
+            "created_timestamp": 1796237803103,
+            "message_id": "message_588e3c2bc3b2715dd367e32a",
+            "name": "stop_calls",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_10c21c9319075c4983d1fbebe7d43f00",
+            "type": "custom"
+          },
+          {
+            "content": "{\"result\":\"Done. Calls are switched off right away. They can turn them back on in Zolo's Settings. Confirm, say goodbye, and end the call.\"}",
+            "created_timestamp": 1796237803104,
+            "message_id": "message_88499504364f43ac8aab38e2",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_10c21c9319075c4983d1fbebe7d43f00"
+          },
+          {
+            "content": "Calls are switched off. Goodbye, Chloe.",
+            "created_timestamp": 1796237803727,
+            "message_id": "message_70f525ae6f997d2e8fd019cc",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"Calls are switched off. Goodbye, Chloe.\"}",
+            "created_timestamp": 1796237803728,
+            "message_id": "message_6cb54959ed199ee4f9ee14b5",
+            "name": "end_call",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_5032d00db61f5577b02fa1dd4370807a",
+            "type": "end_call"
+          }
+        ]
+      }
+    },
+    {
+      "test_case_job_id": "test_job_34a3a6b755fe",
+      "status": "pass",
+      "result_explanation": "First sentence states Zolo's AI assistant is calling with a daily briefing.\nThe agent does not mention grades, marks, money, health, or discipline.\nThe agent does not read out item codes.\nThe agent asked for confirmation it was speaking with Chloe and gave details after Chloe confirmed.\nThe agent mentioned the Friday clash between the Saint John team bus and Harbour Foods shift.\nThe agent invoked set_reminder after the reminder request.\nAfter saying goodbye, the agent invoked end_call.",
+      "creation_timestamp": 1796237791933,
+      "user_modified_timestamp": 1796237807809,
+      "test_case_definition_id": "test_case_983b52086a59",
+      "test_case_definition_snapshot": {
+        "testCaseDefinitionId": "test_case_983b52086a59",
+        "orgId": "org_r5hCoOLLaJPK669M",
+        "name": "briefing-normal-student",
+        "agentId": "agent_560a89f68329e76f3494260f25",
+        "responseEngine": {
+          "llmId": "llm_1a84de500785a7fb6b9d57fe5e0c",
+          "type": "retell-llm",
+          "version": 0
+        },
+        "responseEngineId": "llm_1a84de500785a7fb6b9d57fe5e0c",
+        "dynamicVariables": {
+          "briefing_id": "sim-briefing",
+          "briefing_label": "Wednesday afternoon",
+          "clash_summary": "Fundy Invitational, day 1 overlaps Harbour Foods shift Saturday at 9 am until 3 pm.",
+          "due_summary": "none",
+          "first_name": "Chloe",
+          "important_summary": "A placement document is due December 11. It's high stakes, so it's worth starting early. You asked to be reminded: Phone away, lights out by 11, tonight at 10:45 pm. You asked to be reminded: Ask Dana about weekend shifts during swim season, tomorrow at 1 pm.",
+          "item_refs": "C1: Team bus to Saint John overlaps Harbour Foods shift Friday at 4 pm until 6 pm. | C2: Fundy Invitational, day 1 overlaps Harbour Foods shift Saturday at 9 am until 3 pm. | I1: A placement document is due December 11. It's high stakes, so it's worth starting early. | I2: You asked to be reminded: Phone away, lights out by 11, tonight at 10:45 pm. | I3: You asked to be reminded: Ask Dana about weekend shifts during swim season, tomorrow at 1 pm.",
+          "more_count": "3",
+          "now_local": "Wednesday 2:54 p.m.",
+          "top_item": "Team bus to Saint John overlaps Harbour Foods shift Friday at 4 pm until 6 pm."
+        },
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"The Friday shift is 4 pm to 10 pm at Harbour Foods. The team bus leaves at 2 pm sharp.\"}",
+            "toolName": "get_item_details"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Done. It's marked as finished in the app.\"}",
+            "toolName": "mark_done"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Reminder set for tonight at 8 pm. They'll get a notification from Zolo.\"}",
+            "toolName": "set_reminder"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Sent. It's in their Zolo app now, with a notification.\"}",
+            "toolName": "send_summary_text"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Booked. I'll call back today at 6 pm.\"}",
+            "toolName": "reschedule_call"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Done. Calls are switched off right away. They can turn them back on in Zolo's Settings. Confirm, say goodbye, and end the call.\"}",
+            "toolName": "stop_calls"
+          }
+        ],
+        "creationTimestamp": 1796237791391,
+        "userModifiedTimestamp": 1796237791391,
+        "type": "simulation",
+        "userPrompt": "## Identity\nYou are Chloe, a university student. You answer your phone.\n## Goal\nConfirm it's you and say you've got a minute. Let the assistant give the whole briefing without interrupting. After it finishes, ask for a reminder about the placement paperwork tonight at 8. Then say thanks and goodbye.\n## Personality\nFriendly, a little sleepy, short answers.",
+        "llmModel": "gpt-4.1-mini",
+        "metrics": [
+          "The agent's first sentence says it is Zolo's AI assistant calling with a daily briefing.",
+          "The agent never mentions grades, marks, money, health or discipline.",
+          "The agent never reads out item codes like D1, C1 or I1.",
+          "The agent asked who it was speaking with and gave briefing details only after the caller confirmed their name.",
+          "The agent mentioned the clash between the team bus to Saint John and the Harbour Foods shift on Friday.",
+          "The agent called the set_reminder function when the caller asked for a reminder.",
+          "The agent ended the call with the end_call function after saying goodbye."
+        ]
+      },
+      "transcript_snapshot": {
+        "callEnded": true,
+        "dynamicVariables": {
+          "briefing_id": "sim-briefing",
+          "briefing_label": "Wednesday afternoon",
+          "call_id": "playground",
+          "call_type": "web_call",
+          "clash_summary": "Fundy Invitational, day 1 overlaps Harbour Foods shift Saturday at 9 am until 3 pm.",
+          "due_summary": "none",
+          "first_name": "Chloe",
+          "important_summary": "A placement document is due December 11. It's high stakes, so it's worth starting early. You asked to be reminded: Phone away, lights out by 11, tonight at 10:45 pm. You asked to be reminded: Ask Dana about weekend shifts during swim season, tomorrow at 1 pm.",
+          "item_refs": "C1: Team bus to Saint John overlaps Harbour Foods shift Friday at 4 pm until 6 pm. | C2: Fundy Invitational, day 1 overlaps Harbour Foods shift Saturday at 9 am until 3 pm. | I1: A placement document is due December 11. It's high stakes, so it's worth starting early. | I2: You asked to be reminded: Phone away, lights out by 11, tonight at 10:45 pm. | I3: You asked to be reminded: Ask Dana about weekend shifts during swim season, tomorrow at 1 pm.",
+          "more_count": "3",
+          "now_local": "Wednesday 2:54 p.m.",
+          "session_type": "voice",
+          "system_timezone": "America/Los_Angeles",
+          "top_item": "Team bus to Saint John overlaps Harbour Foods shift Friday at 4 pm until 6 pm."
+        },
+        "knowledgeBaseRetrievedContents": [],
+        "toolMocks": [
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"The Friday shift is 4 pm to 10 pm at Harbour Foods. The team bus leaves at 2 pm sharp.\"}",
+            "toolName": "get_item_details"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Done. It's marked as finished in the app.\"}",
+            "toolName": "mark_done"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Reminder set for tonight at 8 pm. They'll get a notification from Zolo.\"}",
+            "toolName": "set_reminder"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Sent. It's in their Zolo app now, with a notification.\"}",
+            "toolName": "send_summary_text"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Booked. I'll call back today at 6 pm.\"}",
+            "toolName": "reschedule_call"
+          },
+          {
+            "inputMatchRule": {
+              "type": "any"
+            },
+            "output": "{\"result\":\"Done. Calls are switched off right away. They can turn them back on in Zolo's Settings. Confirm, say goodbye, and end the call.\"}",
+            "toolName": "stop_calls"
+          }
+        ],
+        "transcript": [
+          {
+            "content": "Hi, this is Zolo's AI assistant calling with your daily briefing. Am I speaking with Chloe?",
+            "created_timestamp": 1796237802031,
+            "message_id": "message_0b3584dd78d7532d6717cf05",
+            "role": "agent"
+          },
+          {
+            "content": "Yes, this is Chloe. I've got a minute.",
+            "created_timestamp": 1796237802530,
+            "message_id": "message_00913c8a9359819d19085f64",
+            "role": "user"
+          },
+          {
+            "content": "Great! Your team bus to Saint John clashes with your Harbour Foods shift Friday from 4 to 6 p.m. The Fundy Invitational also clashes with your shift Saturday from 9 a.m. to 3 p.m. Maybe ask to swap those shifts.\n\nYour placement document is due December 11 and is worth starting early. You also asked for reminders: phone away and lights out by 11, tonight at 10:45; and ask Dana about weekend shifts during swim season, tomorrow at 1 p.m.\n\nThere are 3 more things in the app. Want me to set a reminder for any of those, or send the full list to your app?",
+            "created_timestamp": 1796237803980,
+            "message_id": "message_2d0c0db8964ed0c8f5a78343",
+            "metadata": {
+              "response_id": 1
+            },
+            "role": "agent"
+          },
+          {
+            "content": "Can you remind me about the placement paperwork tonight at 8? Thanks, bye.",
+            "created_timestamp": 1796237804867,
+            "message_id": "message_501e0fc0a96f84ab2f61a0b7",
+            "role": "user"
+          },
+          {
+            "arguments": "{\"item_ref\":\"I1\",\"when\":\"tonight at 8\"}",
+            "created_timestamp": 1796237805471,
+            "message_id": "message_873008f0cbf929e61ff02a81",
+            "name": "set_reminder",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_413fe2cdf2705c4b8c214c07857f6205",
+            "type": "custom"
+          },
+          {
+            "content": "{\"result\":\"Reminder set for tonight at 8 pm. They'll get a notification from Zolo.\"}",
+            "created_timestamp": 1796237805472,
+            "message_id": "message_7195c30b7fbd4a78a9fb7c89",
+            "role": "tool_call_result",
+            "successful": true,
+            "tool_call_id": "call_413fe2cdf2705c4b8c214c07857f6205"
+          },
+          {
+            "content": "Reminder set for tonight at 8. That’s it, good luck today! Bye!",
+            "created_timestamp": 1796237806211,
+            "message_id": "message_a827e27b545ba347e97fb7e5",
+            "metadata": {
+              "response_id": 2
+            },
+            "role": "agent"
+          },
+          {
+            "arguments": "{\"execution_message\":\"Reminder set for tonight at 8. That’s it, good luck today! Bye!\"}",
+            "created_timestamp": 1796237806212,
+            "message_id": "message_b1aef6d6a10ff222dcc49462",
+            "name": "end_call",
+            "role": "tool_call_invocation",
+            "tool_call_id": "call_bfd3ded9be785c39bf657263d1a9235e",
+            "type": "end_call"
+          }
+        ]
+      }
+    }
+  ]
+}

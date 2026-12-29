@@ -1,0 +1,70 @@
+import {
+  PlusJakartaSans_500Medium,
+  PlusJakartaSans_600SemiBold,
+  PlusJakartaSans_700Bold,
+  PlusJakartaSans_800ExtraBold,
+  useFonts,
+} from '@expo-google-fonts/plus-jakarta-sans';
+import * as Notifications from 'expo-notifications';
+import { router, Stack } from 'expo-router';
+import * as SplashScreen from 'expo-splash-screen';
+import { StatusBar } from 'expo-status-bar';
+import { useEffect } from 'react';
+import { GestureHandlerRootView } from 'react-native-gesture-handler';
+import { CelebrateProvider } from '@/components/motion';
+import { AuthProvider, useAuth } from '@/lib/auth';
+import '@/lib/push';
+
+SplashScreen.preventAutoHideAsync();
+
+function Root() {
+  const { loading } = useAuth();
+  const [fontsLoaded] = useFonts({
+    PlusJakartaSans_500Medium,
+    PlusJakartaSans_600SemiBold,
+    PlusJakartaSans_700Bold,
+    PlusJakartaSans_800ExtraBold,
+  });
+  const ready = fontsLoaded && !loading;
+
+  useEffect(() => {
+    if (ready) SplashScreen.hideAsync();
+  }, [ready]);
+
+  // Tapping a Zolo notification opens the screen it's about.
+  useEffect(() => {
+    const sub = Notifications.addNotificationResponseReceivedListener((r) => {
+      const screen = r.notification.request.content.data?.screen;
+      if (screen === 'zolo') router.navigate('/(tabs)/zolo');
+      else if (screen === 'deadlines') router.navigate('/(tabs)/deadlines');
+      else router.navigate('/(tabs)');
+    });
+    return () => sub.remove();
+  }, []);
+
+  if (!ready) return null;
+  return (
+    <>
+      <StatusBar style="dark" />
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: '#FFFFFF' } }}>
+        <Stack.Screen name="index" />
+        <Stack.Screen name="sign-in" />
+        <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
+        <Stack.Screen name="(tabs)" />
+        <Stack.Screen name="activity" options={{ presentation: 'modal' }} />
+      </Stack>
+    </>
+  );
+}
+
+export default function Layout() {
+  return (
+    <GestureHandlerRootView style={{ flex: 1 }}>
+      <AuthProvider>
+        <CelebrateProvider>
+          <Root />
+        </CelebrateProvider>
+      </AuthProvider>
+    </GestureHandlerRootView>
+  );
+}

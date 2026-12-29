@@ -1,0 +1,34 @@
+<!-- Onboarding: three short points, then hand off to the full onboarding mind map (opened live). -->
+<section class="slide" data-id="onboard" data-title="Onboarding" data-min="0.7" data-steps="1">
+  <div class="kicker">Onboarding</div>
+  <h2>Set up in minutes. <em>Only what applies.</em></h2>
+
+  <div class="ob-points">
+    <div><b>1</b><span><strong>One question per screen</strong>, with a progress bar and a back button.</span></div>
+    <div><b>2</b><span><strong>Her answers decide the path.</strong> No job? No shift questions.</span></div>
+    <div><b>3</b><span><strong>Three ways to add classes:</strong> upload, type them in, or connect a calendar.</span></div>
+  </div>
+
+  <a class="ob-map" data-step="1" data-anim="left" href="https://claude.ai/artifact/YYMfdjdy1vjd2bE4cFPVc6" target="_blank" rel="noopener">
+    <img src="assets/app/map.jpg" alt="Mind map of every onboarding screen, grouped into six phases">
+    <span>Open the full map: every screen, mapped ↗</span>
+  </a>
+
+  <aside class="notes">
+    <p><b>Step 0:</b> "Setting up takes a few minutes. One question per screen, and her answers decide the path, so nobody answers questions that don't apply."</p>
+    <p><b>Step 1:</b> "Here's every screen, mapped." [Click the map to open it. Walk the six phases clockwise: sign in, about you, class schedule, life around class, how Zolo behaves, Zolo gets to work. Point at the dashed 'only if' screens.]</p>
+    <p class="ask"><b>If someone asks:</b> The shortest path is 12 screens; Chloe's path is longer because she has a job, a sport and a GPA goal. Everything saves after each screen.</p>
+    <p class="tiny">Map: claude.ai/artifact/YYMfdjdy1vjd2bE4cFPVc6 (screenshots from the Chloe Nguyen demo account). The link is private: share it from the page if others need it.</p>
+  </aside>
+</section>
+
+<style>
+[data-id="onboard"] .ob-points{display:flex;flex-direction:column;gap:34px;margin-top:70px;max-width:760px}
+[data-id="onboard"] .ob-points div{display:flex;gap:24px;align-items:flex-start}
+[data-id="onboard"] .ob-points b{flex:none;width:60px;height:60px;border-radius:50%;background:var(--teal-hi);color:#fff;font-family:var(--display);font-weight:800;font-size:30px;display:flex;align-items:center;justify-content:center}
+[data-id="onboard"] .ob-points span{font-size:32px;line-height:1.4;color:var(--muted)}
+[data-id="onboard"] .ob-points strong{color:var(--text);font-weight:700}
+[data-id="onboard"] .ob-map{position:absolute;right:140px;top:290px;width:840px;display:block;text-decoration:none;background:#fff;border:1px solid var(--line);border-radius:28px;padding:16px;box-shadow:0 24px 60px rgba(21,20,43,.12)}
+[data-id="onboard"] .ob-map img{display:block;width:100%;height:520px;object-fit:cover;object-position:top;border-radius:18px}
+[data-id="onboard"] .ob-map span{display:block;text-align:center;margin-top:14px;font-family:var(--display);font-weight:700;font-size:26px;color:var(--teal-hi)}
+</style>

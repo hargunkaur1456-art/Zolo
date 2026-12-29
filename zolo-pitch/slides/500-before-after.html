@@ -1,0 +1,51 @@
+<!-- Before and after: her Friday without Zolo (step 1), then with Zolo (step 2). -->
+<section class="slide" data-id="ba" data-title="Before and after" data-min="0.45" data-steps="2">
+  <div class="kicker">Before and after</div>
+  <h2>Chloe's Friday, <em>with and without Zolo.</em></h2>
+
+  <div class="ba-cols">
+    <div class="ba-col ba-before" data-step="1" data-anim="right">
+      <div class="ba-head"><img src="assets/zolo/sleep.png" alt=""><b>Without Zolo</b></div>
+      <ul>
+        <li><time>Thu 11:58 PM</time>Second swap request declined. Still on the Friday shift.</li>
+        <li><time>Fri 4:58 AM</time>Wakes to notifications from five apps.</li>
+        <li><time>Fri 2:00 PM</time>Bus or shift? She has to choose on the day.</li>
+        <li><time>Sun 7:00 PM</time>Quiz review planned on the bus home.</li>
+        <li><time>Placement</time>Second notice. Records still missing.</li>
+      </ul>
+    </div>
+    <div class="ba-col ba-after" data-step="2" data-anim="left">
+      <div class="ba-head"><img src="assets/zolo/ready.png" alt=""><b>With Zolo</b></div>
+      <ul>
+        <li><time>Monday</time>Zolo flags Friday's bus and Saturday's meet against her shifts.</li>
+        <li><time>Monday</time>A message to Dana is drafted with times she's free. She sends it.</li>
+        <li><time>Fri 4:58 AM</time>One calm summary: bus at 2, meet tomorrow, shift covered.</li>
+        <li><time>Earlier</time>Quiz review moved to a real free slot before the trip.</li>
+        <li><time>Placement</time>Records ranked first. A text to Mom about the yellow card is ready.</li>
+      </ul>
+    </div>
+  </div>
+
+  <aside class="notes">
+    <p><b>Step 0:</b> "Here's the difference in one day."</p>
+    <p><b>Step 1:</b> "Without Zolo, Chloe finds out late. The swap gets declined the night before, she wakes up to five apps, and on Friday afternoon she has to choose between the team bus and her shift."</p>
+    <p><b>Step 2:</b> "With Zolo, she knows on Monday. The message to her manager is already drafted, her quiz review moves to a real free slot, and her placement paperwork is first on the list."</p>
+    <p class="ask"><b>If someone asks:</b> The "without" column is her real Friday from the persona. The "with" column is what Zolo does with the same data in the demo account. "Shift covered" assumes Dana says yes, which Zolo can't promise.</p>
+    <p class="tiny">"Without": persona notifications and Reminders. "With": illustrative, based on Zolo's behaviour on Chloe's demo data (clash scan, drafted messages, free-slot finder, reminder help).</p>
+  </aside>
+</section>
+
+<style>
+[data-id="ba"] .ba-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px;margin-top:46px}
+[data-id="ba"] .ba-col{border-radius:30px;padding:28px 36px 30px}
+[data-id="ba"] .ba-before{background:var(--pink)}
+[data-id="ba"] .ba-after{background:var(--mint)}
+[data-id="ba"] .ba-head{display:flex;align-items:center;gap:18px;margin-bottom:14px}
+[data-id="ba"] .ba-head img{width:96px;height:96px;object-fit:contain}
+[data-id="ba"] .ba-head b{font-family:var(--display);font-weight:800;font-size:42px}
+[data-id="ba"] .ba-before .ba-head b{color:var(--clash)}
+[data-id="ba"] .ba-after .ba-head b{color:var(--teal-hi)}
+[data-id="ba"] ul{list-style:none;display:flex;flex-direction:column;gap:16px}
+[data-id="ba"] li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:18px;font-size:27px;line-height:1.35}
+[data-id="ba"] time{font-family:var(--display);font-weight:700;font-size:24px;color:var(--muted);padding-top:2px}
+</style>

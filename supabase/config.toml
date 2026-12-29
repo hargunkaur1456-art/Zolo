@@ -1,0 +1,45 @@
+# Supabase project settings for Zolo. Run `supabase init` only if you start from scratch;
+# this file already holds what Zolo needs.
+project_id = "zolo"
+
+[functions.scan]
+verify_jwt = false          # pg_cron (x-cron-secret) or the app (checks the JWT itself)
+
+[functions.vapi-webhook]
+verify_jwt = false          # called by Vapi; checks ?token= itself
+
+[functions.extract-deadlines]
+verify_jwt = true
+
+[functions.draft]
+verify_jwt = true
+
+[functions.decide]
+verify_jwt = true
+
+[functions.ask]
+verify_jwt = true
+
+[functions.test-call]
+verify_jwt = true
+
+[functions.feeds]
+verify_jwt = true           # calendar links (shift, school, team): add, remove, refresh
+
+[functions.retell-webhook]
+verify_jwt = false          # called by Retell; checks ?token= itself
+
+[functions.demo-calendar]
+verify_jwt = false          # public sample .ics for demos; made-up data only
+
+[functions.voice-tools]
+verify_jwt = false          # Briefing Calls tools, called by Retell; checks X-Retell-Signature itself
+
+[functions.voice-webhook]
+verify_jwt = false          # Briefing Calls end-of-call events from Retell; checks X-Retell-Signature itself
+
+[functions.briefing-scheduler]
+verify_jwt = false          # pg_cron every 5 minutes; checks x-cron-secret itself
+
+[functions.briefing]
+verify_jwt = true           # the student's Settings: verify phone, consent, call me now

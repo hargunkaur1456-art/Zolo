@@ -1,0 +1,29 @@
+<!-- What Zolo does: six capabilities, appearing together (one step). -->
+<section class="slide" data-id="does" data-title="What Zolo does" data-min="0.35" data-steps="1">
+  <div class="kicker">What Zolo does</div>
+  <h2>Six jobs, <em>one teammate.</em></h2>
+
+  <div class="wd-grid stagger" data-step="1">
+    <div class="wd" style="--t:var(--mint);--i:var(--teal-hi)"><span>🔗</span><b>Connects her apps</b><p>Brightspace, shift apps, team apps, Google and Apple calendars. Read-only.</p></div>
+    <div class="wd" style="--t:var(--pink);--i:var(--clash)"><span>⚡</span><b>Spots clashes</b><p>Checks every class, shift, practice and study block, every 15 minutes.</p></div>
+    <div class="wd" style="--t:var(--peach);--i:var(--copper-hi)"><span>✉️</span><b>Drafts the message</b><p>Shift swaps, extension emails, group check-ins. Copy or open in Mail.</p></div>
+    <div class="wd" style="--t:var(--lav);--i:#7A55D6"><span>📚</span><b>Plans study time</b><p>Finds free slots before each deadline and breaks big work into steps.</p></div>
+    <div class="wd" style="--t:var(--amber);--i:#9A6A00"><span>⏰</span><b>Reminds and follows up</b><p>Reminders, a study streak, payday and budget at a glance.</p></div>
+    <div class="wd" style="--t:var(--blue);--i:#2F63D6"><span>📞</span><b>Calls if it's urgent</b><p>At most once a day, never in class or quiet hours. In testing.</p></div>
+  </div>
+
+  <aside class="notes">
+    <p><b>Step 0:</b> "Here's what Zolo does."</p>
+    <p><b>Step 1:</b> "It connects her apps, checks for clashes every 15 minutes, drafts the messages, plans study time around her shifts and practices, reminds her, and if something is truly urgent, it can call her."</p>
+    <p class="ask"><b>If someone asks:</b> Connections are read-only calendar links, so Zolo can't change her schedule. Messages are drafts: Chloe copies them or opens them in Mail and sends them herself. Phone calls use Retell and are still being set up, so I say "in testing".</p>
+    <p class="tiny">Every capability here exists in the app (Supabase edge functions: feeds, scan, ask, draft, extract-deadlines, retell-webhook). The scan runs every 15 minutes with pg_cron.</p>
+  </aside>
+</section>
+
+<style>
+[data-id="does"] .wd-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px;margin-top:56px}
+[data-id="does"] .wd{background:#fff;border:1px solid var(--line);border-radius:26px;padding:30px 34px;box-shadow:0 10px 30px rgba(21,20,43,.06)}
+[data-id="does"] .wd span{display:inline-flex;width:72px;height:72px;border-radius:20px;background:var(--t);align-items:center;justify-content:center;font-size:36px}
+[data-id="does"] .wd b{display:block;font-family:var(--display);font-weight:800;font-size:36px;margin:18px 0 8px;color:var(--i)}
+[data-id="does"] .wd p{font-size:26px;line-height:1.4;color:var(--muted)}
+</style>

@@ -1,0 +1,15 @@
+{
+  "id": "zolo-pitch",
+  "title": "Who's watching Chloe's week?",
+  "footer": "Zolo · AI teammate for students",
+  "sectionLabel": "Part",
+  "sections": [
+    { "n": 1, "title": "Chloe's week", "short": "Chloe", "topics": "Who she is and what keeps colliding" },
+    { "n": 2, "title": "Meet Zolo", "short": "Zolo", "topics": "What it is and what it does" },
+    { "n": 3, "title": "Onboarding", "short": "Onboarding", "topics": "How a student sets it up" },
+    { "n": 4, "title": "Demo", "short": "Demo", "topics": "Chloe's week, live" },
+    { "n": 5, "title": "Before and after", "short": "Before & after", "topics": "Her Friday with and without Zolo" },
+    { "n": 6, "title": "Impact", "short": "Impact", "topics": "Why it matters and who benefits" },
+    { "n": 7, "title": "My role", "short": "My role", "topics": "What I did and the skills behind it" }
+  ]
+}

@@ -1,0 +1,14 @@
+node_modules/
+.expo/
+dist/
+web-build/
+*.log
+.env
+app/.env
+supabase/.env
+supabase/.temp/
+.DS_Store
+
+# Private: internal build notes and the course's persona document
+REPORT.md
+*.docx

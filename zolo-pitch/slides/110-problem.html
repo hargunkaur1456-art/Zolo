@@ -1,0 +1,65 @@
+<!-- The problem: five apps each hold one piece of her Friday (step 1); the clashes between them light up (step 2);
+     the cost in attention (step 3). -->
+<section class="slide" data-id="problem" data-title="The problem" data-min="0.45" data-steps="3">
+  <div class="kicker">The problem</div>
+  <h2>Five apps. <span class="pr-no">No one</span> connecting the dots.</h2>
+
+  <svg class="pr-lines" viewBox="0 0 1920 1080" aria-hidden="true">
+    <path class="pr-l pr-l1" d="M 584 420 L 736 420" />
+    <path class="pr-l pr-l2" d="M 550 652 C 550 590, 360 600, 360 538" />
+    <path class="pr-l pr-l3" d="M 1250 652 C 1250 590, 960 600, 960 538" />
+  </svg>
+  <div class="pr-tag pr-t1">clash: 4 to 6 PM</div>
+  <div class="pr-tag pr-t2">never updated, so swaps get declined</div>
+  <div class="pr-tag pr-t3">quiz review planned on the bus home</div>
+
+  <div class="pr-cards stagger" data-step="1">
+    <div class="pr-card" style="left:140px;top:330px;--a:var(--peach);--ai:var(--copper-hi)"><i>ShiftPal</i><b>Fri shift, 4 to 10 PM</b><span>Swap request declined</span></div>
+    <div class="pr-card" style="left:740px;top:330px;--a:var(--blue);--ai:#2F63D6"><i>TeamHub</i><b>Team bus leaves 2:00 sharp</b><span>Fundy Invitational, Sat and Sun</span></div>
+    <div class="pr-card" style="left:1340px;top:330px;--a:var(--pink);--ai:var(--clash)"><i>Mail</i><b>Second notice: immunization records</b><span>No placement until they're in</span></div>
+    <div class="pr-card" style="left:330px;top:655px;--a:var(--amber);--ai:#9A6A00"><i>Reminders</i><b>Update ShiftPal availability</b><span>Overdue since September 8</span></div>
+    <div class="pr-card" style="left:1030px;top:655px;--a:var(--lav);--ai:#7A55D6"><i>Brightspace</i><b>Patho quiz 4 opens Monday</b><span>Review planned Sunday, 7 PM</span></div>
+  </div>
+
+  <div class="pr-stats" data-step="3">
+    <div><b>5 h 1 m</b><span>screen time a day</span></div>
+    <div><b>120</b><span>pickups a day</span></div>
+    <div><b>167</b><span>notifications a day</span></div>
+  </div>
+
+  <aside class="notes">
+    <p><b>Step 0:</b> "Chloe isn't disorganised. Her life is just spread across five apps."</p>
+    <p><b>Step 1:</b> "Shifts in ShiftPal, the bus in TeamHub, the placement office in email, to-dos in Reminders, quizzes in Brightspace."</p>
+    <p><b>Step 2:</b> "None of them talk. The bus leaves during her shift, swaps get declined, and her quiz review lands on the bus home."</p>
+    <p><b>Step 3:</b> "And 167 notifications a day bury the important ones."</p>
+    <p class="ask"><b>If someone asks:</b> ShiftPal and TeamHub are the apps named in her persona. Brightspace is her learning system.</p>
+    <p class="tiny">Source: persona document screenshots: notifications, Reminders (overdue since 9/8/26), calendar week of Oct 19, and Screen Time weekly averages (5h 1m a day, 120 pickups a day, 167 notifications a day).</p>
+  </aside>
+</section>
+
+<style>
+[data-id="problem"] .pr-no{color:var(--clash)}
+[data-id="problem"] .pr-card{position:absolute;width:440px;background:#fff;border:1px solid var(--line);border-radius:24px;padding:24px 28px;box-shadow:0 10px 30px rgba(21,20,43,.06);display:flex;flex-direction:column;gap:6px}
+[data-id="problem"] .pr-card i{align-self:flex-start;font-style:normal;font-family:var(--display);font-weight:700;font-size:22px;padding:4px 14px;border-radius:999px;background:var(--a);color:var(--ai)}
+[data-id="problem"] .pr-card b{font-family:var(--display);font-size:32px;line-height:1.2}
+[data-id="problem"] .pr-card span{font-size:24px;color:var(--muted)}
+[data-id="problem"] .pr-cards{position:absolute;inset:0;z-index:2}
+[data-id="problem"] .pr-cards.stagger.on>*{animation-name:prIn}
+@keyframes prIn{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+[data-id="problem"] .pr-lines{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+[data-id="problem"] .pr-l{fill:none;stroke:var(--clash);stroke-width:8;stroke-linecap:round;stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset .9s var(--ease)}
+[data-id="problem"].s2 .pr-l{stroke-dashoffset:0}
+[data-id="problem"].s2 .pr-l2{transition-delay:.25s}
+[data-id="problem"].s2 .pr-l3{transition-delay:.5s}
+[data-id="problem"] .pr-tag{position:absolute;z-index:4;font-family:var(--display);font-weight:700;font-size:23px;color:#fff;background:var(--clash);padding:6px 16px;border-radius:999px;opacity:0;transform:scale(.8);transition:opacity .4s ease,transform .5s var(--spring);white-space:nowrap}
+[data-id="problem"].s2 .pr-tag{opacity:1;transform:none}
+[data-id="problem"] .pr-tag{translate:-50% 0}
+[data-id="problem"] .pr-t1{left:660px;top:282px;transition-delay:.3s}
+[data-id="problem"] .pr-t2{left:455px;top:576px;transition-delay:.5s}
+[data-id="problem"] .pr-t3{left:1105px;top:576px;transition-delay:.8s}
+[data-id="problem"].jumped .pr-tag,[data-id="problem"].jumped .pr-l{transition-delay:0s}
+[data-id="problem"] .pr-stats{position:absolute;left:140px;right:140px;top:878px;display:flex;justify-content:center;gap:90px}
+[data-id="problem"] .pr-stats div{display:flex;align-items:baseline;gap:14px}
+[data-id="problem"] .pr-stats b{font-family:var(--display);font-weight:800;font-size:48px;color:var(--clash);font-variant-numeric:tabular-nums}
+[data-id="problem"] .pr-stats span{font-size:26px;color:var(--muted)}
+</style>
